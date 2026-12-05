@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fuse-git-timemachine"
+dynamic = ["version"]
+description = "FUSE filesystem that exposes every commit, branch and tag of a Git repo as a browsable directory — no checkout."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["git", "fuse", "filesystem", "history", "time-machine"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Topic :: System :: Filesystems",
+]
+dependencies = [
+    "pygit2>=1.15",
+    "mfusepy>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff"]
+
+[project.scripts]
+fuse-git-timemachine = "fuse_git_timemachine.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "fuse_git_timemachine.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["fuse: needs a working FUSE setup (/dev/fuse and fusermount)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "UP006", "UP007", "UP035", "UP037", "UP045"]
